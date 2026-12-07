@@ -31,14 +31,13 @@ it gains a job, run that too.
 ```sh
 swift build
 swift test                    # not yet: the tests arrive with #3
-swift format lint --strict    # not yet: the format config and lint script arrive with #4
-actionlint                    # not yet: workflow linting arrives with #4 (brew install actionlint)
+./scripts/lint.sh             # not yet: swift format lint --strict; arrives with #4 (--fix reformats)
+actionlint                    # GitHub Actions workflows (brew install actionlint); CI runs it from #4
 ./scripts/build-app.sh        # builds a universal build/Netbar.app; fails on Swift 6.4 until #4
 ```
 
-`build-app.sh` without `--install` only builds. With Swift 6.4, `swift build --show-bin-path`
-returns the same folder for both architectures, so the script's `lipo` step fails;
-[#4](https://github.com/Kombuchelada/netbar/issues/4) fixes it.
+`build-app.sh` without `--install` only builds; it never launches the app. Its failure on
+Swift 6.4 is explained in [ADR 0003](docs/adr/0003-one-small-appkit-app.md#consequences).
 
 ## The running app belongs to the maintainer
 
@@ -75,9 +74,9 @@ returns the same folder for both architectures, so the script's `lipo` step fail
 
 Releases are signed with the maintainer's Developer ID and notarized
 ([ADR 0004](docs/adr/0004-signed-notarized-distribution.md)), so only the maintainer starts
-one. Today that's by hand, as the README's Releases section describes: bump the version in
-`Resources/Info.plist`, run `build-app.sh --notarize --pkg`, attach the zip and the package to
-the GitHub release, and update `Casks/netbar.rb` in
+one. Today that's by hand: bump the version in `Resources/Info.plist`, run
+`build-app.sh --notarize --pkg` (the README's Releases section has the environment it needs),
+attach the zip and the package to the GitHub release, and update `Casks/netbar.rb` in
 [Kombuchelada/homebrew-tap](https://github.com/Kombuchelada/homebrew-tap) with the uploaded
 zip's `sha256`. Not yet: [#4](https://github.com/Kombuchelada/netbar/issues/4) replaces this
 with a `v<version>` tag that publishes the release, a `CHANGELOG.md` section per release, and

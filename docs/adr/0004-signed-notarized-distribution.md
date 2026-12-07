@@ -1,6 +1,7 @@
 # Signed, notarized releases through Homebrew, a .pkg and a zip
 
-Releases are signed with a Developer ID and notarized by Apple. They ship three ways: a
+Since 1.0.1, releases are signed with a Developer ID and notarized by Apple. They ship three
+ways: a
 Homebrew cask in the project's own tap, an installer package, and a plain zip.
 
 ## Context
@@ -10,8 +11,8 @@ downloads, and until 1.0.1 the README walked people through "Open Anyway" and `x
 
 ## Decision
 
-- **Ad-hoc signing by default,** so building from source needs no certificate. With
-  `SIGN_IDENTITY` set, `scripts/build-app.sh` signs with the hardened runtime and a secure
+- **Ad-hoc signing by default,** as in 1.0.0, so building from source needs no certificate.
+  With `SIGN_IDENTITY` set, `scripts/build-app.sh` signs with the hardened runtime and a secure
   timestamp, and `--notarize` submits the zip to Apple, staples the ticket to the app and zips
   it again ([#1](https://github.com/Kombuchelada/netbar/pull/1)).
 - **Three ways in:**
@@ -42,6 +43,6 @@ downloads, and until 1.0.1 the README walked people through "Open Anyway" and `x
   [#4](https://github.com/Kombuchelada/netbar/issues/4) is moving that into a tag-triggered
   workflow that uses those as repository secrets.
 - A Developer ID signature carries a secure timestamp, so no two signed builds are
-  byte-identical. The cask's `sha256` has to come from the zip actually uploaded to the release,
-  and [#2](https://github.com/Kombuchelada/netbar/pull/2) built its package from the published
-  v1.0.1 app rather than a rebuild.
+  byte-identical. The cask's `sha256` has to come from the zip actually uploaded to the
+  release. [#2](https://github.com/Kombuchelada/netbar/pull/2) built its package from the
+  published v1.0.1 app, so the app inside it is the release's.

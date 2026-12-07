@@ -35,8 +35,8 @@ seam that fixes that.
 
 For each spec, an orchestrator agent reads the issue, splits it into tickets if it's big enough
 to need them, and opens a branch and a draft PR. Implementer agents each work in their own git
-worktree and branch, test first: a failing test through the public interface, then the code
-that makes it pass. A merger agent brings their branches together on the PR branch.
+worktree and branch. Code changes go test first: a failing test through the public interface,
+then the code that makes it pass. A merger agent brings their branches together on the PR branch.
 
 Separate worktrees let several specs run at once. [#3](https://github.com/Kombuchelada/netbar/issues/3),
 [#4](https://github.com/Kombuchelada/netbar/issues/4),
@@ -100,8 +100,9 @@ workflow triggered by a version tag.
   "other" state ([ADR 0002](adr/0002-classification-order.md)), one small file with no
   dependencies ([ADR 0003](adr/0003-one-small-appkit-app.md)), and three ways to install
   ([ADR 0004](adr/0004-signed-notarized-distribution.md)). The maintainer merges every PR.
-- **Verifying on a real Mac.** Agents don't launch Netbar or install it over the maintainer's
-  copy ([AGENTS.md](../AGENTS.md)). Whether the icon follows a cable being plugged in or pulled
+- **Verifying on a real Mac.** The agents behind #1 and #2 launched and installed their
+  builds to prove they ran. Under [AGENTS.md](../AGENTS.md), agents now leave the running app
+  alone: no launching it, no installing over the maintainer's copy. Whether the icon follows a cable being plugged in or pulled
   out, and how it looks in the menu bar, is the maintainer's check on real hardware.
 - **Release and signing.** The Developer ID certificates, notarization, the Homebrew tap, and
   the decision to publish.
@@ -110,17 +111,17 @@ workflow triggered by a version tag.
 
 ## Worked examples
 
-The maintainer had an agent review Glowbar, picked the items worth doing there, and then asked
-for the same on Netbar: "can you check what we did in [the Glowbar thread], and do the same
-things for this project?" Each item became a spec, closed by its own PR. GitHub lists that PR
-on each issue.
+The maintainer had an agent review Glowbar, picked the items worth doing there (see
+[Glowbar's worked examples](https://github.com/Kombuchelada/glowbar/blob/main/docs/HOW_IT_WAS_BUILT.md#worked-examples)),
+then asked for the same on Netbar. Each item became a spec, to be closed by its own PR. A PR
+marked "pending" hasn't opened yet; GitHub lists it on the issue once it does.
 
 | Issue | What it asked for | PR |
 | --- | --- | --- |
-| [#3](https://github.com/Kombuchelada/netbar/issues/3) | A testable `NetbarKit` library, tests, and coverage in CI | [on the issue](https://github.com/Kombuchelada/netbar/issues/3) |
-| [#4](https://github.com/Kombuchelada/netbar/issues/4) | Lint and packaging checks, a tag-driven release workflow, and a transparent icon | [on the issue](https://github.com/Kombuchelada/netbar/issues/4) |
+| [#3](https://github.com/Kombuchelada/netbar/issues/3) | A testable `NetbarKit` library, tests, and coverage in CI | [#8](https://github.com/Kombuchelada/netbar/pull/8) |
+| [#4](https://github.com/Kombuchelada/netbar/issues/4) | Lint and packaging checks, a tag-driven release workflow, and a transparent icon | pending ([on the issue](https://github.com/Kombuchelada/netbar/issues/4)) |
 | [#5](https://github.com/Kombuchelada/netbar/issues/5) | The design records, this page, and AGENTS.md | [#7](https://github.com/Kombuchelada/netbar/pull/7) |
-| [#6](https://github.com/Kombuchelada/netbar/issues/6) | A project site for search, a social preview, and an Ethernet-vs-Wi-Fi post | [on the issue](https://github.com/Kombuchelada/netbar/issues/6) |
+| [#6](https://github.com/Kombuchelada/netbar/issues/6) | A project site for search, a social preview, and an Ethernet-vs-Wi-Fi post | pending ([on the issue](https://github.com/Kombuchelada/netbar/issues/6)) |
 
 ## Why it works
 

@@ -22,9 +22,10 @@ code the maintainer signs.
   windows.
 - **SwiftPM and a script, not an Xcode project.** `swift build` compiles it. The script builds
   each architecture with `--triple` and merges them with `lipo`, writes the bundle from
-  `Resources/Info.plist`, renders the icon from `assets/icon.svg`, and signs it. That works with
-  just the Command Line Tools, because `swift build --arch arm64 --arch x86_64` needs Xcode's
-  build system ([#1](https://github.com/Kombuchelada/netbar/pull/1)).
+  `Resources/Info.plist`, renders the icon from `assets/icon.svg`, and signs it. Building per
+  triple avoids Xcode's build system, which `swift build --arch arm64 --arch x86_64` needs, so
+  the Command Line Tools are enough ([#1](https://github.com/Kombuchelada/netbar/pull/1)). See
+  the consequences for a bug with Swift 6.4.
 
 ## Alternatives rejected
 
