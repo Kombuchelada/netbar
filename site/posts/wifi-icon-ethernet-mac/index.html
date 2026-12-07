@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Why your Mac's Wi-Fi icon stays on when you plug in Ethernet · Netbar</title>
-    <meta name="description" content="Plug Ethernet into a MacBook and the Wi-Fi icon stays on. macOS keeps both connections up and picks one by service order. How to check which one your Mac is using, and how Netbar shows it in the menu bar.">
+    <meta name="description" content="Plug Ethernet into a MacBook and the Wi-Fi icon stays on. Why macOS keeps both up, how to check which one it's using, and how Netbar shows it.">
     <link rel="canonical" href="https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/">
     <meta name="author" content="Kombuchelada">
     <meta name="color-scheme" content="light dark">
@@ -87,7 +87,7 @@
 
         <p class="lead">
           At my desk, my MacBook is plugged into a USB Ethernet adapter, and the Wi-Fi icon in the
-          menu bar looks exactly the same as when it isn't. So which one is the Mac actually using?
+          menu bar stays on, just as it does when the adapter isn't there. So which one is the Mac actually using?
           I wanted an Ethernet indicator in the menu bar that answers that, so I made Netbar. Here's
           what macOS is doing, how to check it yourself in Terminal, and how Netbar decides which
           icon to show.
@@ -105,7 +105,7 @@
         <p>
           Plugging in Ethernet doesn't turn Wi-Fi off. On my MacBook (macOS 27.2.1), with the
           adapter plugged in and Wi-Fi on, <code>scutil --nwi</code> lists both interfaces as
-          reachable, each with its own address from my router:
+          reachable, each with its own address:
         </p>
         <pre><code>$ scutil --nwi
 Network information
@@ -155,7 +155,8 @@ An asterisk (*) denotes that a network service is disabled.
 (Hardware Port: io.tailscale.ipn.macsys, Device: )</code></pre>
         <p>
           Mine has three Ethernet services above Wi-Fi. Only the third, the 2.5 Gb USB adapter on
-          <code>en10</code>, is plugged in right now, so it's the highest service that's connected.
+          <code>en10</code>, is active right now (it's the only Ethernet device
+          <code>scutil --nwi</code> lists), so it's the highest service that's connected.
           It wins, and Wi-Fi waits below it.
         </p>
         <p>
@@ -213,7 +214,7 @@ default            link#40            UCSIg              utun15</code></pre>
             higher in the service order or the cable connection isn't working.</li>
         </ul>
         <p>
-          In both, the Wi-Fi icon looks the same. You'd have to open Terminal to tell them apart,
+          In both, the Wi-Fi icon stays on. You'd have to open Terminal to tell them apart,
           and I didn't want to do that every time I sat down at my desk.
         </p>
 
@@ -254,8 +255,8 @@ usesInterfaceType wiredEthernet: true wifi: false other: false
 Netbar would show: Ethernet (en10)</code></pre>
         <p>
           The Ethernet adapter comes first, Wi-Fi is available but not used, and Tailscale's tunnel
-          doesn't change the answer, because it isn't the default route here. That matches
-          <code>route -n get default</code>. (<code>en10</code> is listed twice; I don't know why.)
+          doesn't change the answer here. That matches <code>route -n get default</code>, which
+          also names <code>en10</code>. (<code>en10</code> is listed twice; I don't know why.)
           Netbar shows one of these four symbols, each a different shape with its own name:
         </p>
         <ul class="states compact">

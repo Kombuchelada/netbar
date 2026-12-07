@@ -206,7 +206,7 @@ pre code {
   max-width: var(--measure);
 }
 
-/* Landing page */
+/* Landing page. Posts reuse .lead and .states too. */
 
 .hero {
   padding: 3rem 0 1rem;
