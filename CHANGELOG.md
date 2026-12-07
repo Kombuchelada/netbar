@@ -9,6 +9,8 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-07
+
 ### Added
 
 - Releases are built, signed, notarized and published by a GitHub Actions workflow when a version tag is pushed, which also opens the Homebrew cask update.
@@ -34,6 +36,7 @@ version before tagging it (see [docs/RELEASING.md](docs/RELEASING.md)).
 - Menu bar icon that shows whether the Mac's traffic is going over Ethernet or Wi-Fi (or another connection, or none), using the path macOS has chosen right now.
 - Menu with the interface in use (for example `Ethernet (en7)`), an Open at Login switch and Quit.
 
-[Unreleased]: https://github.com/Kombuchelada/netbar/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/Kombuchelada/netbar/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/Kombuchelada/netbar/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/Kombuchelada/netbar/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Kombuchelada/netbar/releases/tag/v1.0.0
