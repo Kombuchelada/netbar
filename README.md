@@ -14,7 +14,7 @@ A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon sta
 | --- | --- |
 | `cable.connector.horizontal` | Ethernet |
 | `wifi` | Wi-Fi |
-| `network` | Something else (for example a VPN or iPhone USB) |
+| `network` | Something else, neither Ethernet nor Wi-Fi |
 | `wifi.slash` | No connection |
 
 Click it to see the interface name (for example `Ethernet (en7)`), turn on **Open at Login**, or quit.
@@ -69,3 +69,7 @@ This builds, signs with the hardened runtime, notarizes, staples the ticket and 
 ## How it works
 
 Netbar uses `NWPathMonitor` from Apple's Network framework, which reports the path macOS uses by default for outgoing traffic. It updates as soon as that path changes. It doesn't poll and doesn't need any permissions.
+
+## How it's built
+
+Netbar is built by directing AI coding agents. Work starts as a spec in a GitHub issue, with acceptance criteria and testing decisions. Agents implement it in isolated git worktrees, review each other's work, and open a PR that CI checks. The maintainer chooses the problems, makes the design decisions, checks the results on a real Mac, and signs and ships the releases. [docs/HOW_IT_WAS_BUILT.md](docs/HOW_IT_WAS_BUILT.md) walks through the workflow with real issues and PRs, and [docs/adr](docs/adr/README.md) records the design decisions.
