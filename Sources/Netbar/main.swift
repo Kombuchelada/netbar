@@ -1,41 +1,7 @@
 import AppKit
+import NetbarKit
 import Network
 import ServiceManagement
-
-/// What the Mac is using for its internet traffic right now.
-enum Connection: Equatable {
-    case ethernet, wifi, other, offline
-
-    init(_ path: NWPath) {
-        if path.status != .satisfied {
-            self = .offline
-        } else if path.usesInterfaceType(.wiredEthernet) {
-            self = .ethernet
-        } else if path.usesInterfaceType(.wifi) {
-            self = .wifi
-        } else {
-            self = .other
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .ethernet: "Ethernet"
-        case .wifi: "Wi-Fi"
-        case .other: "Other connection"
-        case .offline: "No connection"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .ethernet: "cable.connector.horizontal"
-        case .wifi: "wifi"
-        case .other: "network"
-        case .offline: "wifi.slash"
-        }
-    }
-}
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -68,11 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         image?.isTemplate = true
         statusItem.button?.image = image
         statusItem.button?.toolTip = connection.title
-        if let interface, connection != .offline {
-            connectionItem.title = "\(connection.title) (\(interface))"
-        } else {
-            connectionItem.title = connection.title
-        }
+        connectionItem.title = connection.menuTitle(interface: interface)
     }
 
     @objc private func toggleOpenAtLogin() {

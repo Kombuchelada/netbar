@@ -41,6 +41,15 @@ Requires Xcode 16 or later, or just the Xcode Command Line Tools.
 ./scripts/build-app.sh --install   # builds build/Netbar.app and copies it to ~/Applications
 ```
 
+The connection logic lives in the `NetbarKit` library, and its tests take a fraction of a second and don't start the app:
+
+```sh
+swift test               # run the tests
+./scripts/coverage.sh    # run them with code coverage and print line coverage per file
+```
+
+CI runs `scripts/coverage.sh` and puts the coverage figure in the job summary.
+
 `scripts/lint.sh` checks formatting with `swift format` (`--fix` reformats), and `scripts/check-app.sh` checks a built app without running it. CI runs both.
 
 ### Releases

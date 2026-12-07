@@ -5,6 +5,8 @@ let package = Package(
     name: "Netbar",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Netbar")
+        .target(name: "NetbarKit"),
+        .executableTarget(name: "Netbar", dependencies: ["NetbarKit"]),
+        .testTarget(name: "NetbarKitTests", dependencies: ["NetbarKit"]),
     ]
 )
