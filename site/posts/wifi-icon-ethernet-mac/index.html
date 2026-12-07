@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Why your Mac's Wi-Fi icon stays on when you plug in Ethernet · Netbar</title>
-    <meta name="description" content="Plug Ethernet into a MacBook and the Wi-Fi icon stays on. Why macOS keeps both up, how to check which one it's using, and how Netbar shows it.">
+    <meta name="description" content="Plug Ethernet into a MacBook and the Wi-Fi icon stays on. If Ethernet drops, macOS falls back to Wi-Fi silently. How to tell which one it's using.">
     <link rel="canonical" href="https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/">
     <meta name="author" content="Kombuchelada">
     <meta name="color-scheme" content="light dark">
@@ -38,7 +38,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Why your Mac's Wi-Fi icon stays on when you plug in Ethernet",
-        "description": "Plug Ethernet into a MacBook and the Wi-Fi icon stays on. macOS keeps both connections up and picks one by service order. How to check which one your Mac is using, and how Netbar shows it in the menu bar.",
+        "description": "Plug Ethernet into a MacBook and the Wi-Fi icon stays on. macOS keeps both connections up, picks one by service order, and falls back to Wi-Fi silently if Ethernet drops. How to check which one your Mac is using, and how Netbar shows it in the menu bar.",
         "datePublished": "2026-12-07",
         "dateModified": "2026-12-07",
         "author": {
@@ -87,8 +87,10 @@
 
         <p class="lead">
           At my desk, my MacBook is plugged into a USB Ethernet adapter, and the Wi-Fi icon in the
-          menu bar stays on, just as it does when the adapter isn't there. So which one is the Mac actually using?
-          I wanted an Ethernet indicator in the menu bar that answers that, so I made Netbar. Here's
+          menu bar stays on, just as it does when the adapter isn't there. So which one is the Mac
+          actually using? macOS doesn't say. If the Ethernet goes down, the Mac falls back to Wi-Fi
+          without a word, and I'd have no way to know my traffic had moved. I wanted an Ethernet
+          indicator in the menu bar that answers that, so I made Netbar. Here's
           what macOS is doing, how to check it yourself in Terminal, and how Netbar decides which
           icon to show.
         </p>
@@ -212,9 +214,14 @@ default            link#40            UCSIg              utun15</code></pre>
             background.</li>
           <li>Ethernet is plugged in but your MacBook is using Wi-Fi instead, because Wi-Fi is
             higher in the service order or the cable connection isn't working.</li>
+          <li>Ethernet was carrying your traffic a minute ago, then the cable came loose, the
+            adapter or dock dropped out, or the network behind it went down, and macOS moved
+            everything to Wi-Fi.</li>
         </ul>
         <p>
-          In both, the Wi-Fi icon stays on. You'd have to open Terminal to tell them apart,
+          In all three, the Wi-Fi icon stays on. The last one is the one I cared about: the
+          fallback is a good thing, but it's silent, so a failing cable or dock can go unnoticed
+          until something feels slow. You'd have to open Terminal to tell them apart,
           and I didn't want to do that every time I sat down at my desk.
         </p>
 

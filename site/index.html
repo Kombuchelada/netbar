@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Netbar: an Ethernet indicator for the Mac menu bar</title>
     <meta name="google-site-verification" content="_PmmNc41ARcmGVZH0aWEA60qBJsb4xdjv81ldxf_urc">
-    <meta name="description" content="Free, open-source Mac menu bar app that shows whether your Mac is using Ethernet or Wi-Fi right now, even when the Wi-Fi icon stays on after you plug in Ethernet.">
+    <meta name="description" content="Free Mac menu bar app that shows whether you're on Ethernet or Wi-Fi. macOS doesn't show which connection is active, so if Ethernet drops, nothing tells you.">
     <link rel="canonical" href="https://kombuchelada.github.io/netbar/">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Netbar">
     <meta property="og:title" content="Netbar: an Ethernet indicator for the Mac menu bar">
-    <meta property="og:description" content="A free, open-source menu bar app that shows whether your Mac is using Ethernet or Wi-Fi right now, with a different icon for each.">
+    <meta property="og:description" content="A free, open-source menu bar app that shows whether your Mac is using Ethernet or Wi-Fi right now, so you know when Ethernet drops and your Mac falls back to Wi-Fi.">
     <meta property="og:url" content="https://kombuchelada.github.io/netbar/">
     <meta property="og:image" content="https://kombuchelada.github.io/netbar/images/social-preview.png">
     <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
     <meta property="og:image:alt" content="Netbar app icon and its four menu bar icons, labeled Ethernet, Wi-Fi, Other connection and No connection, with the line: See whether your Mac is on Ethernet or Wi-Fi, right in the menu bar">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Netbar: an Ethernet indicator for the Mac menu bar">
-    <meta name="twitter:description" content="A free, open-source menu bar app that shows whether your Mac is using Ethernet or Wi-Fi right now, with a different icon for each.">
+    <meta name="twitter:description" content="A free, open-source menu bar app that shows whether your Mac is using Ethernet or Wi-Fi right now, so you know when Ethernet drops and your Mac falls back to Wi-Fi.">
     <meta name="twitter:image" content="https://kombuchelada.github.io/netbar/images/social-preview.png">
     <meta name="twitter:image:alt" content="Netbar app icon and its four menu bar icons, labeled Ethernet, Wi-Fi, Other connection and No connection, with the line: See whether your Mac is on Ethernet or Wi-Fi, right in the menu bar">
 
@@ -63,6 +63,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "With Netbar, look at its menu bar icon: a cable connector means Ethernet and the Wi-Fi symbol means Wi-Fi. Without it, run route -n get default in Terminal. The interface line names the device your traffic uses, such as en0, and networksetup -listnetworkserviceorder shows which service that device belongs to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know if my Mac switched to Wi-Fi when Ethernet went down?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS doesn't tell you. When Ethernet stops working and Wi-Fi is connected, your Mac moves your traffic to Wi-Fi on its own, and the Wi-Fi icon looks the same as before. Netbar's menu bar icon changes from the cable connector to the Wi-Fi symbol as soon as that happens, and back again when Ethernet returns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does macOS show which network connection is active?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in the menu bar. The Wi-Fi icon only shows that Wi-Fi is connected, and System Settings can list Ethernet and Wi-Fi as connected at the same time. The one carrying your traffic is the connected service highest in the service order. Netbar shows that one in the menu bar."
             }
           },
           {
@@ -137,9 +153,11 @@
           <div class="hero-text">
             <h1>See whether your Mac is using Ethernet or Wi-Fi, right in the menu bar</h1>
             <p class="lead">
-              Netbar is a free, open-source Mac menu bar app that shows an Ethernet icon when your
-              traffic goes over Ethernet and the Wi-Fi icon when it goes over Wi-Fi. Plug in a cable
-              and you can see at a glance which connection your Mac is actually using.
+              When your Mac is connected to both Ethernet and Wi-Fi, macOS doesn't show which one
+              it's using. If the Ethernet goes down, it quietly falls back to Wi-Fi and nothing in
+              the menu bar changes. Netbar is a free, open-source menu bar app that shows an Ethernet
+              icon when your traffic goes over Ethernet and the Wi-Fi icon when it goes over Wi-Fi,
+              so you can see the switch the moment it happens.
             </p>
             <p class="actions">
               <a class="button primary" href="https://github.com/Kombuchelada/netbar/releases/latest">Download for Mac</a>
@@ -166,13 +184,19 @@
       </section>
 
       <section class="wrap prose" aria-labelledby="problem">
-        <h2 id="problem">The Wi-Fi icon stays on when you plug in Ethernet</h2>
+        <h2 id="problem">macOS doesn't show which connection is active</h2>
         <p>
           A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon in the menu
-          bar stays lit. From the icon alone you can't tell whether your Mac is using Ethernet or
-          Wi-Fi, or whether it's still on Wi-Fi when you expected the cable to take over. macOS
-          sends traffic over the connected service highest in its service order, and the Wi-Fi icon
-          doesn't show that.
+          bar stays lit. macOS sends your traffic over the connected service highest in its service
+          order, but nothing in the menu bar says which one that is. From the icon alone you can't
+          tell whether your Mac is using Ethernet or Wi-Fi.
+        </p>
+        <p>
+          That matters most when something goes wrong. If the cable comes loose, the adapter or
+          dock stops working, or the network behind it goes down, your Mac falls back to Wi-Fi on
+          its own. That's useful, but it's silent: the Wi-Fi icon looks exactly the same, and you
+          may only notice when a download slows down or a call starts to stutter. Netbar's icon
+          changes from the cable to the Wi-Fi symbol as soon as macOS switches.
         </p>
         <p>
           Netbar is a small Ethernet status app for the menu bar that shows the connection macOS is
@@ -266,6 +290,10 @@
           <h3>How can I tell if my Mac is using Ethernet or Wi-Fi?</h3>
           <p>With Netbar, look at its menu bar icon: a cable connector means Ethernet and the Wi-Fi symbol means Wi-Fi. Without it, run <code>route -n get default</code> in Terminal. The <code>interface</code> line names the device your traffic uses, such as <code>en0</code>, and <code>networksetup -listnetworkserviceorder</code> shows which service that device belongs to.</p>
 
+          <h3>How do I know if my Mac switched to Wi-Fi when Ethernet went down?</h3>
+          <p>macOS doesn't tell you. When Ethernet stops working and Wi-Fi is connected, your Mac moves your traffic to Wi-Fi on its own, and the Wi-Fi icon looks the same as before. Netbar's menu bar icon changes from the cable connector to the Wi-Fi symbol as soon as that happens, and back again when Ethernet returns.</p>
+          <h3>Does macOS show which network connection is active?</h3>
+          <p>Not in the menu bar. The Wi-Fi icon only shows that Wi-Fi is connected, and System Settings can list Ethernet and Wi-Fi as connected at the same time. The one carrying your traffic is the connected service highest in the service order. Netbar shows that one in the menu bar.</p>
           <h3>Why does the Wi-Fi icon still show when Ethernet is plugged in?</h3>
           <p>macOS keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays on. It tells you Wi-Fi is connected, not that your traffic goes over it. Your Mac tries the connected service highest in its network service order first.</p>
 
