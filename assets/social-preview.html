@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Source of docs/images/social-preview.png (1280x640). Render it with
+     scripts/render-social-preview.sh after changing this file or the images it uses. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Netbar social preview</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background: radial-gradient(circle at 25% 20%, #262a35 0%, #101217 65%);
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .text {
+        position: absolute;
+        left: 88px;
+        top: 92px;
+        width: 610px;
+      }
+
+      .name {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 104px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1;
+      }
+
+      /* icon.svg has transparent padding around the rounded square; the negative margin
+         cancels it so the square lines up with the text. */
+      .name img {
+        width: 160px;
+        height: 160px;
+        margin: -16px -12px -16px -16px;
+      }
+
+      .tagline {
+        margin: 52px 0 0;
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .sub {
+        margin: 28px 0 0;
+        font-size: 28px;
+        line-height: 1.35;
+        color: #c9cdd8;
+      }
+
+      /* The four states: Netbar's real menu bar symbols (black PNGs, inverted to white),
+         each beside its name. Shape and label tell them apart, not color. */
+      .states {
+        position: absolute;
+        right: 80px;
+        top: 76px;
+        width: 450px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .states li {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 104px;
+        margin-bottom: 18px;
+        padding: 0 24px 0 16px;
+        white-space: nowrap;
+        border-radius: 20px;
+        background: rgb(255 255 255 / 0.1);
+        border: 2px solid rgb(255 255 255 / 0.22);
+        font-size: 34px;
+        font-weight: 700;
+      }
+
+      .states img {
+        width: 96px;
+        height: 88px;
+        filter: invert(1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="name"><img src="icon.svg" alt="">Netbar</div>
+      <p class="tagline">See whether your Mac is on Ethernet or Wi-Fi, right in the menu bar</p>
+      <p class="sub">Free and open source, for macOS 14 and later.</p>
+    </div>
+    <ul class="states">
+      <li><img src="../docs/images/menubar/ethernet.png" alt="">Ethernet</li>
+      <li><img src="../docs/images/menubar/wifi.png" alt="">Wi-Fi</li>
+      <li><img src="../docs/images/menubar/other.png" alt="">Other connection</li>
+      <li><img src="../docs/images/menubar/offline.png" alt="">No connection</li>
+    </ul>
+  </body>
+</html>

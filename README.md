@@ -6,9 +6,9 @@
 [![Latest release](https://img.shields.io/github/v/release/Kombuchelada/netbar)](https://github.com/Kombuchelada/netbar/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/Kombuchelada/netbar)](LICENSE)
 
-A menu bar icon that shows whether your Mac is using Ethernet or Wi-Fi.
+A Mac menu bar app that shows whether your Mac is using Ethernet or Wi-Fi: an Ethernet indicator for the menu bar. Website: [kombuchelada.github.io/netbar](https://kombuchelada.github.io/netbar/).
 
-A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays lit and you can't tell which one your traffic is actually going over. Netbar shows the connection macOS is using right now:
+A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays lit and you can't tell which one your traffic is actually going over, or whether your MacBook is still using Wi-Fi instead of Ethernet ([why the Wi-Fi icon stays on](https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/)). Netbar shows the connection macOS is using right now:
 
 | Icon | Meaning |
 | --- | --- |

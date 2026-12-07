@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Why your Mac's Wi-Fi icon stays on when you plug in Ethernet · Netbar</title>
+    <meta name="description" content="Plug Ethernet into a MacBook and the Wi-Fi icon stays on. Why macOS keeps both up, how to check which one it's using, and how Netbar shows it.">
+    <link rel="canonical" href="https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/">
+    <meta name="author" content="Kombuchelada">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="../../images/icon.svg">
+    <link rel="icon" type="image/png" href="../../images/icon.png">
+    <link rel="apple-touch-icon" href="../../images/icon.png">
+    <link rel="stylesheet" href="../../style.css">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Netbar">
+    <meta property="og:title" content="Why your Mac's Wi-Fi icon stays on when you plug in Ethernet">
+    <meta property="og:description" content="macOS keeps Wi-Fi connected when you plug in Ethernet and picks one by service order. How to check which one your Mac is using, and how Netbar shows it.">
+    <meta property="og:url" content="https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/">
+    <meta property="og:image" content="https://kombuchelada.github.io/netbar/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Netbar app icon and its four menu bar icons, labeled Ethernet, Wi-Fi, Other connection and No connection, with the line: See whether your Mac is on Ethernet or Wi-Fi, right in the menu bar">
+    <meta property="article:published_time" content="2026-12-07">
+    <meta property="article:author" content="https://github.com/Kombuchelada">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why your Mac's Wi-Fi icon stays on when you plug in Ethernet">
+    <meta name="twitter:description" content="macOS keeps Wi-Fi connected when you plug in Ethernet and picks one by service order. How to check which one your Mac is using, and how Netbar shows it.">
+    <meta name="twitter:image" content="https://kombuchelada.github.io/netbar/images/social-preview.png">
+    <meta name="twitter:image:alt" content="Netbar app icon and its four menu bar icons, labeled Ethernet, Wi-Fi, Other connection and No connection, with the line: See whether your Mac is on Ethernet or Wi-Fi, right in the menu bar">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Why your Mac's Wi-Fi icon stays on when you plug in Ethernet",
+        "description": "Plug Ethernet into a MacBook and the Wi-Fi icon stays on. macOS keeps both connections up and picks one by service order. How to check which one your Mac is using, and how Netbar shows it in the menu bar.",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "author": {
+          "@type": "Person",
+          "name": "Kombuchelada",
+          "url": "https://github.com/Kombuchelada"
+        },
+        "url": "https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/",
+        "mainEntityOfPage": "https://kombuchelada.github.io/netbar/posts/wifi-icon-ethernet-mac/",
+        "image": "https://kombuchelada.github.io/netbar/images/social-preview.png",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Netbar",
+          "url": "https://kombuchelada.github.io/netbar/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="../../">
+          <img src="../../images/icon.svg" width="44" height="44" alt="">
+          <span>Netbar</span>
+        </a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="../../#icons">Icons</a></li>
+            <li><a href="../../#install">Install</a></li>
+            <li><a href="../../#faq">FAQ</a></li>
+            <li><a href="https://github.com/Kombuchelada/netbar">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="wrap prose">
+        <h1>Why your Mac's Wi-Fi icon stays on when you plug in Ethernet</h1>
+        <p class="byline">
+          By <a href="https://github.com/Kombuchelada">Kombuchelada</a> ·
+          <time datetime="2026-12-07">December 7, 2026</time>
+        </p>
+
+        <p class="lead">
+          At my desk, my MacBook is plugged into a USB Ethernet adapter, and the Wi-Fi icon in the
+          menu bar stays on, just as it does when the adapter isn't there. So which one is the Mac actually using?
+          I wanted an Ethernet indicator in the menu bar that answers that, so I made Netbar. Here's
+          what macOS is doing, how to check it yourself in Terminal, and how Netbar decides which
+          icon to show.
+        </p>
+
+        <ul>
+          <li><strong>macOS keeps Wi-Fi connected</strong> when you plug in Ethernet.</li>
+          <li><strong>The network service order decides</strong> which connection carries your
+            traffic. The other one stays connected, ready.</li>
+          <li><strong>The Wi-Fi icon shows that Wi-Fi is connected,</strong> not that your traffic
+            goes over it.</li>
+        </ul>
+
+        <h2 id="both">macOS keeps both connections up</h2>
+        <p>
+          Plugging in Ethernet doesn't turn Wi-Fi off. On my MacBook (macOS 27.2.1), with the
+          adapter plugged in and Wi-Fi on, <code>scutil --nwi</code> lists both interfaces as
+          reachable, each with its own address:
+        </p>
+        <pre><code>$ scutil --nwi
+Network information
+
+IPv4 network interface information
+    en10 : flags      : 0x7 (IPv4,IPv6,DNS)
+           address    : 192.168.1.22
+           reach      : 0x00000002 (Reachable)
+     en0 : flags      : 0x7 (IPv4,IPv6,DNS)
+           address    : 192.168.1.4
+           reach      : 0x00000002 (Reachable)
+…</code></pre>
+        <p>
+          <code>en10</code> is the Ethernet adapter and <code>en0</code> is Wi-Fi. Both are up, both
+          have an address, and either one could carry traffic. So macOS has to pick one.
+        </p>
+
+        <h2 id="order">The service order picks the one that carries traffic</h2>
+        <p>
+          Apple's guide to
+          <a href="https://support.apple.com/guide/mac-help/change-the-order-of-network-services-mchlp2711/mac">changing the order of network services</a>
+          puts it simply: with more than one connection, your Mac “tries the one at the top of the
+          list first, then tries the others in descending order.” You can print that list with
+          <code>networksetup -listnetworkserviceorder</code>:
+        </p>
+        <pre><code>$ networksetup -listnetworkserviceorder
+An asterisk (*) denotes that a network service is disabled.
+(1) Thunderbolt Ethernet Slot 0
+(Hardware Port: Thunderbolt Ethernet Slot 0, Device: en7)
+
+(2) USB 10/100/1000 LAN
+(Hardware Port: USB 10/100/1000 LAN, Device: en8)
+
+(3) USB 10/100/1G/2.5G LAN
+(Hardware Port: USB 10/100/1G/2.5G LAN, Device: en10)
+
+(4) Thunderbolt Bridge
+(Hardware Port: Thunderbolt Bridge, Device: bridge0)
+
+(5) Wi-Fi
+(Hardware Port: Wi-Fi, Device: en0)
+
+(6) iPhone USB
+(Hardware Port: iPhone USB, Device: en9)
+
+(7) Tailscale
+(Hardware Port: io.tailscale.ipn.macsys, Device: )</code></pre>
+        <p>
+          Mine has three Ethernet services above Wi-Fi. Only the third, the 2.5 Gb USB adapter on
+          <code>en10</code>, is active right now (it's the only Ethernet device
+          <code>scutil --nwi</code> lists), so it's the highest service that's connected.
+          It wins, and Wi-Fi waits below it.
+        </p>
+        <p>
+          You can see the same list in System Settings: click <strong>Network</strong>, click the
+          Action pop-up menu, and choose <strong>Set Service Order</strong>. If your MacBook keeps
+          using Wi-Fi instead of Ethernet, this is the first thing to check: drag your Ethernet
+          service above Wi-Fi and click <strong>OK</strong>. If Ethernet is already on top, the
+          cable connection itself probably isn't working, and your Mac moves on down the list to
+          Wi-Fi.
+        </p>
+
+        <h2 id="check">How to check which one your Mac is using</h2>
+        <p>
+          <code>route -n get default</code> asks the routing table where traffic to the internet
+          goes:
+        </p>
+        <pre><code>$ route -n get default
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.1.1
+  interface: en10
+      flags: &lt;UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL&gt;
+…</code></pre>
+        <p>
+          The <code>interface</code> line is the answer: <code>en10</code>, the Ethernet adapter. If
+          yours shows a different device, find it in the service order list to see which service it
+          is.
+        </p>
+        <p>The full routing table shows that Wi-Fi hasn't gone anywhere:</p>
+        <pre><code>$ netstat -rn -f inet | grep default
+default            192.168.1.1        UGScg                en10
+default            192.168.1.1        UGScIg                en0
+default            link#40            UCSIg              utun15</code></pre>
+        <p>
+          There are three default routes. The one through <code>en0</code>, Wi-Fi, has an
+          <code>I</code> in its flags, which <code>man netstat</code> describes as “Route is
+          associated with an interface scope”. So does <code>utun15</code>, the tunnel that
+          Tailscale, my VPN, uses. Only the <code>en10</code> route isn't scoped, and that's the one
+          <code>route -n get default</code> picked. The Wi-Fi route is there, ready, but bound to
+          its own interface.
+        </p>
+
+        <h2 id="icon">Why the Wi-Fi icon misleads</h2>
+        <p>
+          The Wi-Fi icon answers a different question. It shows that Wi-Fi is on and connected, and
+          on my Mac it is: <code>en0</code> has an address and its own default route. It says
+          nothing about whether your traffic uses it. That's why two quite different situations
+          look the same from the menu bar:
+        </p>
+        <ul>
+          <li>Ethernet is plugged in and carrying your traffic, with Wi-Fi connected in the
+            background.</li>
+          <li>Ethernet is plugged in but your MacBook is using Wi-Fi instead, because Wi-Fi is
+            higher in the service order or the cable connection isn't working.</li>
+        </ul>
+        <p>
+          In both, the Wi-Fi icon stays on. You'd have to open Terminal to tell them apart,
+          and I didn't want to do that every time I sat down at my desk.
+        </p>
+
+        <h2 id="netbar">How Netbar shows the connection in use</h2>
+        <p>
+          Netbar doesn't read the routing table. It asks Apple's Network framework, through
+          <a href="https://developer.apple.com/documentation/network/nwpathmonitor"><code>NWPathMonitor</code></a>,
+          “an observer that you use to monitor and react to network changes”. The monitor hands
+          Netbar a path describing how macOS would send traffic right now, and calls it again each
+          time that changes, so Netbar doesn't poll. It needs no permissions. Netbar turns each
+          path into one of four states:
+        </p>
+        <pre><code>init(_ path: NWPath) {
+    self.init(status: path.status,
+              interfaceTypes: Set([.wiredEthernet, .wifi].filter(path.usesInterfaceType)))
+}
+
+init(status: NWPath.Status, interfaceTypes: Set&lt;NWInterface.InterfaceType&gt;) {
+    if status != .satisfied {
+        self = .offline
+    } else if interfaceTypes.contains(.wiredEthernet) {
+        self = .ethernet
+    } else if interfaceTypes.contains(.wifi) {
+        self = .wifi
+    } else {
+        self = .other
+    }
+}</code></pre>
+        <p>
+          <code>usesInterfaceType(_:)</code> “checks if connections using the path may send traffic
+          over a specific interface type”, and Netbar asks about Ethernet before Wi-Fi. A connected
+          path that is neither shows as <strong>Other connection</strong>. For the menu, Netbar
+          takes the first of the path's <code>availableInterfaces</code>, which Apple lists “in order
+          of preference”, and shows its name next to the state, like <code>Ethernet (en10)</code>.
+        </p>
+        <p>
+          To check this on my MacBook, I ran a short script with the same checks, without starting
+          Netbar itself:
+        </p>
+        <pre><code>status: satisfied
+availableInterfaces: ["en10 (wiredEthernet)", "en10 (wiredEthernet)", "en0 (wifi)", "utun15 (other)"]
+usesInterfaceType wiredEthernet: true wifi: false other: false
+Netbar would show: Ethernet (en10)</code></pre>
+        <p>
+          The Ethernet adapter comes first, Wi-Fi is available but not used, and Tailscale's tunnel
+          doesn't change the answer here. That matches <code>route -n get default</code>, which
+          also names <code>en10</code>. (<code>en10</code> is listed twice; I don't know why.)
+          Netbar shows one of these four symbols, each a different shape with its own name:
+        </p>
+        <ul class="states compact">
+          <li>
+            <div class="menubar"><img class="symbol" src="../../images/menubar/ethernet.png" width="36" height="33" alt="Cable connector symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <h3>Ethernet</h3>
+          </li>
+          <li>
+            <div class="menubar"><img class="symbol" src="../../images/menubar/wifi.png" width="36" height="33" alt="Wi-Fi symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <h3>Wi-Fi</h3>
+          </li>
+          <li>
+            <div class="menubar"><img class="symbol" src="../../images/menubar/other.png" width="36" height="33" alt="Globe symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <h3>Other connection</h3>
+          </li>
+          <li>
+            <div class="menubar"><img class="symbol" src="../../images/menubar/offline.png" width="36" height="33" alt="Wi-Fi symbol with a slash through it"><span class="clock" aria-hidden="true">9:41</span></div>
+            <h3>No connection</h3>
+          </li>
+        </ul>
+
+        <h2 id="written">How this post was written</h2>
+        <p>
+          I build Netbar by directing an AI coding agent, and one drafted this post. It ran every
+          command here on my MacBook on December 7, 2026, and the output above is from that run,
+          trimmed to the relevant lines. Anything we couldn't check on this Mac is left out: for
+          example, I haven't timed how quickly the icon changes when you unplug the cable.
+        </p>
+
+        <hr>
+        <p>
+          <a href="../../">Netbar</a> is free and open source. It shows whether your Mac is using
+          Ethernet or Wi-Fi right in the menu bar, on macOS 14 or later. Install it with
+          <code>brew install --cask kombuchelada/tap/netbar</code> or from the
+          <a href="https://github.com/Kombuchelada/netbar/releases/latest">latest release</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Netbar is an independent project, not affiliated with Apple. Mac, MacBook and macOS are
+          trademarks of Apple Inc.
+        </p>
+        <p>
+          Released under the
+          <a href="https://github.com/Kombuchelada/netbar/blob/main/LICENSE">MIT License</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
