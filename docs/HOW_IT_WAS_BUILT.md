@@ -119,7 +119,7 @@ on each issue.
 | --- | --- | --- |
 | [#3](https://github.com/Kombuchelada/netbar/issues/3) | A testable `NetbarKit` library, tests, and coverage in CI | [on the issue](https://github.com/Kombuchelada/netbar/issues/3) |
 | [#4](https://github.com/Kombuchelada/netbar/issues/4) | Lint and packaging checks, a tag-driven release workflow, and a transparent icon | [on the issue](https://github.com/Kombuchelada/netbar/issues/4) |
-| [#5](https://github.com/Kombuchelada/netbar/issues/5) | The design records, this page, and AGENTS.md | [on the issue](https://github.com/Kombuchelada/netbar/issues/5) |
+| [#5](https://github.com/Kombuchelada/netbar/issues/5) | The design records, this page, and AGENTS.md | [#7](https://github.com/Kombuchelada/netbar/pull/7) |
 | [#6](https://github.com/Kombuchelada/netbar/issues/6) | A project site for search, a social preview, and an Ethernet-vs-Wi-Fi post | [on the issue](https://github.com/Kombuchelada/netbar/issues/6) |
 
 ## Why it works
