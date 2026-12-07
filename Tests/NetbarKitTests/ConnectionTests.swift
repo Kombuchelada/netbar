@@ -8,16 +8,19 @@ import Testing
     (.unsatisfied, [], .offline),
     (.unsatisfied, [.wiredEthernet, .wifi], .offline),
     (.requiresConnection, [.wifi], .offline),
-    // Wired Ethernet wins over Wi-Fi when the path uses both.
+    // Wired Ethernet wins over Wi-Fi when the path uses both, and either wins over another
+    // interface (a VPN tunnel) on the same path.
     (.satisfied, [.wiredEthernet, .wifi], .ethernet),
     (.satisfied, [.wiredEthernet], .ethernet),
+    (.satisfied, [.wiredEthernet, .other], .ethernet),
     (.satisfied, [.wifi], .wifi),
+    (.satisfied, [.wifi, .other], .wifi),
     // Neither (a VPN, iPhone USB, cellular) is some other connection.
     (.satisfied, [.other], .other),
     (.satisfied, [.cellular], .other),
     (.satisfied, [], .other),
 ] as [(NWPath.Status, Set<NWInterface.InterfaceType>, Connection)])
-func pathClassification(status: NWPath.Status, interfaceTypes: Set<NWInterface.InterfaceType>, expected: Connection) {
+func ethernetBeatsWiFiBeatsOtherAndUnsatisfiedIsOffline(status: NWPath.Status, interfaceTypes: Set<NWInterface.InterfaceType>, expected: Connection) {
     #expect(Connection(status: status, interfaceTypes: interfaceTypes) == expected)
 }
 
@@ -28,10 +31,10 @@ func pathClassification(status: NWPath.Status, interfaceTypes: Set<NWInterface.I
     (.other, "network", "Other connection"),
     (.offline, "wifi.slash", "No connection"),
 ])
-func symbolAndTitle(connection: Connection, symbol: String, title: String) {
+func eachCaseHasTheREADMEsSymbolAndTitle(connection: Connection, symbol: String, title: String) {
     #expect(connection.symbol == symbol)
     #expect(connection.title == title)
-    // A misspelled symbol name would leave the menu bar icon blank.
+    // A misspelled symbol name would leave the menu bar icon blank (checked on the running macOS).
     #expect(NSImage(systemSymbolName: connection.symbol, accessibilityDescription: nil) != nil)
 }
 
@@ -41,6 +44,6 @@ func symbolAndTitle(connection: Connection, symbol: String, title: String) {
     (.other, nil, "Other connection"),
     (.offline, "en0", "No connection"),
 ] as [(Connection, String?, String)])
-func menuTitle(connection: Connection, interface: String?, expected: String) {
+func menuShowsTheInterfaceOnlyWhenOnline(connection: Connection, interface: String?, expected: String) {
     #expect(connection.menuTitle(interface: interface) == expected)
 }

@@ -5,7 +5,7 @@ public enum Connection: Equatable, Sendable {
     case ethernet, wifi, other, offline
 
     public init(_ path: NWPath) {
-        self.init(status: path.status, interfaceTypes: Set([.wiredEthernet, .wifi, .cellular, .loopback, .other].filter(path.usesInterfaceType)))
+        self.init(status: path.status, interfaceTypes: Set([.wiredEthernet, .wifi].filter(path.usesInterfaceType)))
     }
 
     /// Decides from a path's status and the interface types it uses. Wired Ethernet wins
