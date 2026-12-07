@@ -2,6 +2,10 @@
 
 # Netbar
 
+[![CI](https://github.com/Kombuchelada/netbar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kombuchelada/netbar/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Kombuchelada/netbar)](https://github.com/Kombuchelada/netbar/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Kombuchelada/netbar)](LICENSE)
+
 A menu bar icon that shows whether your Mac is using Ethernet or Wi-Fi.
 
 A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays lit and you can't tell which one your traffic is actually going over. Netbar shows the connection macOS is using right now:
@@ -37,9 +41,13 @@ Requires Xcode 16 or later, or just the Xcode Command Line Tools.
 ./scripts/build-app.sh --install   # builds build/Netbar.app and copies it to ~/Applications
 ```
 
+`scripts/lint.sh` checks formatting with `swift format` (`--fix` reformats), and `scripts/check-app.sh` checks a built app without running it. CI runs both.
+
 ### Releases
 
-Releases are signed with Developer ID Application and Developer ID Installer certificates and notarized. With both certificates in your keychain and notarization credentials saved via `xcrun notarytool store-credentials <profile>`:
+Pushing a `v<version>` tag builds, signs, notarizes and publishes the release, and opens the Homebrew cask update: see [docs/RELEASING.md](docs/RELEASING.md) for the steps and the secrets the workflow needs.
+
+Releases are signed with Developer ID Application and Developer ID Installer certificates and notarized. To build one locally instead, with both certificates in your keychain and notarization credentials saved via `xcrun notarytool store-credentials <profile>`:
 
 ```sh
 SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
@@ -47,7 +55,7 @@ INSTALLER_IDENTITY="Developer ID Installer: Your Name (TEAMID)" \
 NOTARY_PROFILE=<profile> ./scripts/build-app.sh --notarize --pkg
 ```
 
-This builds, signs with the hardened runtime, notarizes, staples the ticket and writes `build/Netbar-<version>.zip`, printing the values for the Homebrew cask. `--pkg` also wraps the app in `build/Netbar-<version>.pkg` with `scripts/make-pkg.sh`, notarized and stapled too. The installer always installs into `/Applications`, for all users, then opens Netbar for the user at the screen (`Resources/pkg/postinstall`). Attach both files to the GitHub release.
+This builds, signs with the hardened runtime, notarizes, staples the ticket and writes `build/Netbar-<version>.zip`, printing the values for the Homebrew cask. `--pkg` also wraps the app in `build/Netbar-<version>.pkg` with `scripts/make-pkg.sh`, notarized and stapled too. The installer always installs into `/Applications`, for all users, then opens Netbar for the user at the screen (`Resources/pkg/postinstall`). Attach both files to the GitHub release, with notes from `scripts/release-notes.sh <version>`.
 
 ## How it works
 
