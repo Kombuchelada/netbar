@@ -5,6 +5,6 @@ let package = Package(
     name: "Netbar",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Netbar"),
+        .executableTarget(name: "Netbar")
     ]
 )
