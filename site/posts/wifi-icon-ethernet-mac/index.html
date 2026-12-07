@@ -228,11 +228,16 @@ default            link#40            UCSIg              utun15</code></pre>
           path into one of four states:
         </p>
         <pre><code>init(_ path: NWPath) {
-    if path.status != .satisfied {
+    self.init(status: path.status,
+              interfaceTypes: Set([.wiredEthernet, .wifi].filter(path.usesInterfaceType)))
+}
+
+init(status: NWPath.Status, interfaceTypes: Set&lt;NWInterface.InterfaceType&gt;) {
+    if status != .satisfied {
         self = .offline
-    } else if path.usesInterfaceType(.wiredEthernet) {
+    } else if interfaceTypes.contains(.wiredEthernet) {
         self = .ethernet
-    } else if path.usesInterfaceType(.wifi) {
+    } else if interfaceTypes.contains(.wifi) {
         self = .wifi
     } else {
         self = .other

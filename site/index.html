@@ -220,8 +220,8 @@
         <p>
           Netbar uses <code>NWPathMonitor</code> from Apple's Network framework, which reports the
           path macOS uses by default for outgoing traffic. macOS tells it when that path changes, so it
-          doesn't poll and doesn't need any permissions. The whole app is one Swift file,
-          <a href="https://github.com/Kombuchelada/netbar/blob/main/Sources/Netbar/main.swift">main.swift</a>.
+          doesn't poll and doesn't need any permissions. The decision lives in one small, tested file,
+          <a href="https://github.com/Kombuchelada/netbar/blob/main/Sources/NetbarKit/Connection.swift">Connection.swift</a>.
         </p>
       </section>
 
