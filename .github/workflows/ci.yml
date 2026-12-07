@@ -78,7 +78,10 @@ jobs:
         run: echo "DEVELOPER_DIR=$XCODE_27_DEVELOPER_DIR" >> "$GITHUB_ENV"
       - name: Swift version
         run: swift --version
-      - name: Build Netbar.app with no signing identity
-        run: scripts/build-app.sh
+      - name: Build Netbar.app and its package with no signing identity
+        # The release workflow's dry run builds the same way, so this checks make-pkg.sh too.
+        env:
+          INSTALLER_IDENTITY: "-"
+        run: scripts/build-app.sh --zip --pkg
       - name: Check the bundle
         run: scripts/check-app.sh --adhoc build/Netbar.app
