@@ -7,21 +7,21 @@ script ([ADR 0003](docs/adr/0003-one-small-appkit-app.md)).
 ## Layout
 
 ```text
-Package.swift                 one executable target, Netbar; no dependencies
-Sources/Netbar/main.swift     the whole app: Connection, the status item and menu, Open at Login
+Package.swift                 NetbarKit (library), Netbar (app), NetbarKitTests; no dependencies
+Sources/NetbarKit/            Connection: classifies a path and formats the menu's first line
+Sources/Netbar/main.swift     the app: NWPathMonitor, the status item and menu, Open at Login
+Tests/NetbarKitTests/         swift-testing tests for NetbarKit
 Resources/Info.plist          the bundle's plist; the version lives here
 Resources/pkg/postinstall     the installer package's post-install script
-assets/icon.svg               the app icon's source
-docs/images/icon.png          the README's icon
+assets/icon.svg, icon.png     the app icon's source and its transparent render (render-icon.sh)
 docs/adr/                     design records
+docs/RELEASING.md             how releases are cut, and the secrets they need
 scripts/build-app.sh          builds, signs and (for releases) notarizes build/Netbar.app
 scripts/make-pkg.sh           wraps a built app in a signed installer package
-.github/workflows/ci.yml      CI
+scripts/                      lint, coverage, icon and release helpers (each has a header)
+.github/workflows/            ci.yml (checks), release.yml (v* tags)
+CHANGELOG.md                  user-visible changes; release notes come from here
 ```
-
-[#3](https://github.com/Kombuchelada/netbar/issues/3) adds a `NetbarKit` library and `Tests/`;
-[#4](https://github.com/Kombuchelada/netbar/issues/4) adds lint, release and icon scripts, a
-release workflow, `CHANGELOG.md` and `docs/RELEASING.md`. Update this map when they land.
 
 ## Checks
 
@@ -30,24 +30,21 @@ it gains a job, run that too.
 
 ```sh
 swift build
-swift test                    # not yet: the tests arrive with #3
-./scripts/lint.sh             # not yet: swift format lint --strict; arrives with #4 (--fix reformats)
-actionlint                    # GitHub Actions workflows (brew install actionlint); CI runs it from #4
-./scripts/build-app.sh        # builds a universal build/Netbar.app; fails on Swift 6.4 until #4
+swift test                    # NetbarKit's tests; ./scripts/coverage.sh adds coverage
+./scripts/lint.sh             # swift format lint --strict (--fix reformats)
+actionlint                    # GitHub Actions workflows (brew install actionlint)
+./scripts/build-app.sh        # builds a universal build/Netbar.app
+./scripts/check-app.sh --adhoc build/Netbar.app   # checks the bundle without running it
 ```
 
-`build-app.sh` without `--install` only builds; it never launches the app. Its failure on
-Swift 6.4 is explained in [ADR 0003](docs/adr/0003-one-small-appkit-app.md#consequences).
+## The running app
 
-## The running app belongs to the maintainer
-
-- Don't launch Netbar.app, and don't run `build-app.sh --install`: it replaces the
-  maintainer's copy in `~/Applications`. Don't toggle Open at Login, which registers the app
-  with the system.
-- Tests (they arrive with #3) check the logic through plain values, never a live
-  `NWPathMonitor` or `NWPath`.
-- Whether the icon follows a real cable or network change, and how it looks in the menu bar,
-  is for the maintainer to check. Say in the PR exactly what needs checking.
+- Launching a build to check it is fine: Netbar only reads the network path and changes
+  nothing. Don't run `build-app.sh --install` or replace `/Applications/Netbar.app`: that's
+  the maintainer's copy. Don't toggle Open at Login, which registers the app with the system.
+- Tests check the logic through plain values, never a live `NWPathMonitor` or `NWPath`.
+- Whether the icon follows a real cable or network change is for the maintainer to check on
+  real hardware. Say in the PR exactly what needs checking.
 
 ## Behaviour that's a contract
 
@@ -73,11 +70,9 @@ Swift 6.4 is explained in [ADR 0003](docs/adr/0003-one-small-appkit-app.md#conse
 ## Releasing
 
 Releases are signed with the maintainer's Developer ID and notarized
-([ADR 0004](docs/adr/0004-signed-notarized-distribution.md)), so only the maintainer starts
-one. Today that's by hand: bump the version in `Resources/Info.plist`, run
-`build-app.sh --notarize --pkg` (the README's Releases section has the environment it needs),
-attach the zip and the package to the GitHub release, and update `Casks/netbar.rb` in
-[Kombuchelada/homebrew-tap](https://github.com/Kombuchelada/homebrew-tap) with the uploaded
-zip's `sha256`. Not yet: [#4](https://github.com/Kombuchelada/netbar/issues/4) replaces this
-with a `v<version>` tag that publishes the release, a `CHANGELOG.md` section per release, and
-`docs/RELEASING.md`. Push a tag only when the maintainer asks.
+([ADR 0004](docs/adr/0004-signed-notarized-distribution.md)). A user-visible change adds a line
+under `## [Unreleased]` in `CHANGELOG.md`. To release, follow
+[docs/RELEASING.md](docs/RELEASING.md): bump the version, close the changelog section, merge,
+and push a `v<version>` tag. The Release workflow publishes the signed, notarized zip and pkg
+and opens the Homebrew cask PR. Pushing a tag publishes a release, so push one only when the
+maintainer asks.

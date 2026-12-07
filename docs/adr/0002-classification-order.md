@@ -20,8 +20,9 @@ which.
 2. **Uses wired Ethernet → Ethernet** (`cable.connector.horizontal`). Checked before Wi-Fi, so
    a path that could use both shows Ethernet.
 3. **Uses Wi-Fi → Wi-Fi** (`wifi`).
-4. **Anything else that's satisfied → other** (`network`, "Other connection"). The README gives
-   a VPN and iPhone USB as examples.
+4. **Anything else that's satisfied → other** (`network`, "Other connection"). A VPN doesn't
+   land here: with Tailscale connected, the default path still reports the physical
+   interface underneath, so Netbar shows Ethernet or Wi-Fi.
 
 The menu's first line adds the interface name, for example `Ethernet (en7)`, except when
 offline or when there's no name.
@@ -42,6 +43,7 @@ offline or when there's no name.
   template image.
 - Changing the order changes what users see on an ordinary dock-and-Wi-Fi setup, so it needs a
   new record here.
-- [#3](https://github.com/Kombuchelada/netbar/issues/3) is moving this decision onto plain values
-  (the path status and the interface types in use) with a test for each branch, and a test that
-  every symbol exists on macOS 14.
+- [#8](https://github.com/Kombuchelada/netbar/pull/8) moved this decision onto plain values
+  (the path status and the interface types in use), with a test for each branch, including
+  Ethernet and Wi-Fi each winning over a tunnel on the same path, and a test that every symbol
+  exists on the running macOS.

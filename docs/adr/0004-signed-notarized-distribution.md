@@ -38,10 +38,10 @@ downloads, and until 1.0.1 the README walked people through "Open Anyway" and `x
 
 - Releases open like any other download, with no warnings.
 - Releasing needs the maintainer's Developer ID certificates and notarization credentials, so
-  releases are the maintainer's job. Today they're built on a laptop with
-  `build-app.sh --notarize --pkg`, and the cask is bumped by hand.
-  [#4](https://github.com/Kombuchelada/netbar/issues/4) is moving that into a tag-triggered
-  workflow that uses those as repository secrets.
+  releases are the maintainer's job. Until
+  [#9](https://github.com/Kombuchelada/netbar/pull/9) they were built on a laptop with
+  `build-app.sh --notarize --pkg` and the cask was bumped by hand; now a `v<version>` tag runs a
+  workflow that uses those as repository secrets ([RELEASING.md](../RELEASING.md)).
 - A Developer ID signature carries a secure timestamp, so no two signed builds are
   byte-identical. The cask's `sha256` has to come from the zip actually uploaded to the
   release. [#2](https://github.com/Kombuchelada/netbar/pull/2) built its package from the

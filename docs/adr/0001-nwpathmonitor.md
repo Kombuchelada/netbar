@@ -38,4 +38,4 @@ still says Wi-Fi is on. What matters is the path macOS picks by default for outg
   Ethernet nor Wi-Fi, Netbar says "other" ([0002](0002-classification-order.md)) rather than
   guessing what's underneath.
 - `NWPath` can't be built in a test, so the decision has to be made from plain values to be
-  testable. [#3](https://github.com/Kombuchelada/netbar/issues/3) is splitting it out that way.
+  testable. [#8](https://github.com/Kombuchelada/netbar/pull/8) split it out that way.

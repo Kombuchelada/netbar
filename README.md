@@ -14,7 +14,7 @@ A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon sta
 | --- | --- |
 | `cable.connector.horizontal` | Ethernet |
 | `wifi` | Wi-Fi |
-| `network` | Something else (for example a VPN or iPhone USB) |
+| `network` | Something else, neither Ethernet nor Wi-Fi |
 | `wifi.slash` | No connection |
 
 Click it to see the interface name (for example `Ethernet (en7)`), turn on **Open at Login**, or quit.

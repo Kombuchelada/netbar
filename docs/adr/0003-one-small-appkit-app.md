@@ -42,10 +42,10 @@ code the maintainer signs.
 - Building from source needs only a Swift toolchain, and the whole app reads in one sitting.
 - The bundle layout, the icon and the signing are the script's job, so the script is part of
   the product and needs its own checks. On Swift 6.4, `swift build --show-bin-path` returns
-  the same folder for both triples and `lipo` fails;
-  [#4](https://github.com/Kombuchelada/netbar/issues/4) is fixing that and adding a packaging
-  check to CI.
+  the same folder for both triples, so `lipo` failed until
+  [#9](https://github.com/Kombuchelada/netbar/pull/9) gave each architecture its own scratch
+  path and added a universal packaging check to CI on two toolchains.
 - One executable target can't be imported by tests.
-  [#3](https://github.com/Kombuchelada/netbar/issues/3) is moving `Connection` and the menu
+  [#8](https://github.com/Kombuchelada/netbar/pull/8) moved `Connection` and the menu
   title into a small `NetbarKit` library, still with no dependencies, and leaving only the
   AppKit, Network and ServiceManagement wiring in the app.

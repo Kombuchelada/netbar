@@ -41,7 +41,7 @@ then the code that makes it pass. A merger agent brings their branches together 
 Separate worktrees let several specs run at once. [#3](https://github.com/Kombuchelada/netbar/issues/3),
 [#4](https://github.com/Kombuchelada/netbar/issues/4),
 [#5](https://github.com/Kombuchelada/netbar/issues/5) and
-[#6](https://github.com/Kombuchelada/netbar/issues/6) run side by side. Each spec says what it
+[#6](https://github.com/Kombuchelada/netbar/issues/6) ran side by side. Each spec says what it
 owns and what's out of scope, so their PRs don't step on each other.
 
 ### 3. Review passes
@@ -60,11 +60,11 @@ that need judgement, go into the PR description as open questions for the mainta
 
 Every push to `main` and every PR builds on a GitHub Actions macOS runner, and
 [#1](https://github.com/Kombuchelada/netbar/pull/1) and
-[#2](https://github.com/Kombuchelada/netbar/pull/2) were merged with that check green. Today
-the check is `swift build` alone. [#3](https://github.com/Kombuchelada/netbar/issues/3) is
-adding tests and a coverage figure, and [#4](https://github.com/Kombuchelada/netbar/issues/4)
-is adding format and workflow linting, a universal packaging check, and a tag-triggered release
-workflow.
+[#2](https://github.com/Kombuchelada/netbar/pull/2) were merged with that check green. That
+check was `swift build` alone until this round: [#8](https://github.com/Kombuchelada/netbar/pull/8)
+added tests and a coverage figure, and [#9](https://github.com/Kombuchelada/netbar/pull/9)
+added format and workflow linting, a universal packaging check on two toolchains, and a
+tag-triggered release workflow.
 
 ### 5. Evidence in every PR
 
@@ -86,9 +86,9 @@ A release is a version bump in `Resources/Info.plist`, a notarized zip and packa
 in [Kombuchelada/homebrew-tap](https://github.com/Kombuchelada/homebrew-tap) with the `sha256`
 of the zip that was uploaded. [#1](https://github.com/Kombuchelada/netbar/pull/1) kept the
 notarized v1.0.1 zip in a draft release until the PR merged.
-[ADR 0004](adr/0004-signed-notarized-distribution.md) has the reasons. Today this runs on the
-maintainer's laptop. [#4](https://github.com/Kombuchelada/netbar/issues/4) is moving it into a
-workflow triggered by a version tag.
+[ADR 0004](adr/0004-signed-notarized-distribution.md) has the reasons. Since
+[#9](https://github.com/Kombuchelada/netbar/pull/9) a version tag runs it in a workflow
+([RELEASING.md](RELEASING.md)).
 
 ## What the maintainer owns
 
@@ -101,8 +101,8 @@ workflow triggered by a version tag.
   dependencies ([ADR 0003](adr/0003-one-small-appkit-app.md)), and three ways to install
   ([ADR 0004](adr/0004-signed-notarized-distribution.md)). The maintainer merges every PR.
 - **Verifying on a real Mac.** The agents behind #1 and #2 launched and installed their
-  builds to prove they ran. Under [AGENTS.md](../AGENTS.md), agents now leave the running app
-  alone: no launching it, no installing over the maintainer's copy. Whether the icon follows a cable being plugged in or pulled
+  builds to prove they ran. Under [AGENTS.md](../AGENTS.md), agents may launch a build but never
+  install over the maintainer's copy. Whether the icon follows a cable being plugged in or pulled
   out, and how it looks in the menu bar, is the maintainer's check on real hardware.
 - **Release and signing.** The Developer ID certificates, notarization, the Homebrew tap, and
   the decision to publish.
@@ -113,15 +113,14 @@ workflow triggered by a version tag.
 
 The maintainer had an agent review Glowbar, picked the items worth doing there (see
 [Glowbar's worked examples](https://github.com/Kombuchelada/glowbar/blob/main/docs/HOW_IT_WAS_BUILT.md#worked-examples)),
-then asked for the same on Netbar. Each item became a spec, to be closed by its own PR. A PR
-marked "pending" hasn't opened yet; GitHub lists it on the issue once it does.
+then asked for the same on Netbar. Each item became a spec, to be closed by its own PR.
 
 | Issue | What it asked for | PR |
 | --- | --- | --- |
 | [#3](https://github.com/Kombuchelada/netbar/issues/3) | A testable `NetbarKit` library, tests, and coverage in CI | [#8](https://github.com/Kombuchelada/netbar/pull/8) |
-| [#4](https://github.com/Kombuchelada/netbar/issues/4) | Lint and packaging checks, a tag-driven release workflow, and a transparent icon | pending ([on the issue](https://github.com/Kombuchelada/netbar/issues/4)) |
+| [#4](https://github.com/Kombuchelada/netbar/issues/4) | Lint and packaging checks, a tag-driven release workflow, and a transparent icon | [#9](https://github.com/Kombuchelada/netbar/pull/9) |
 | [#5](https://github.com/Kombuchelada/netbar/issues/5) | The design records, this page, and AGENTS.md | [#7](https://github.com/Kombuchelada/netbar/pull/7) |
-| [#6](https://github.com/Kombuchelada/netbar/issues/6) | A project site for search, a social preview, and an Ethernet-vs-Wi-Fi post | pending ([on the issue](https://github.com/Kombuchelada/netbar/issues/6)) |
+| [#6](https://github.com/Kombuchelada/netbar/issues/6) | A project site for search, a social preview, and an Ethernet-vs-Wi-Fi post | [#10](https://github.com/Kombuchelada/netbar/pull/10) |
 
 ## Why it works
 
