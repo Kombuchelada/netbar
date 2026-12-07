@@ -37,6 +37,15 @@ Requires Xcode 16 or later, or just the Xcode Command Line Tools.
 ./scripts/build-app.sh --install   # builds build/Netbar.app and copies it to ~/Applications
 ```
 
+The connection logic lives in the `NetbarKit` library, and its tests take a fraction of a second and don't start the app:
+
+```sh
+swift test               # run the tests
+./scripts/coverage.sh    # run them with code coverage and print line coverage per file
+```
+
+CI runs `scripts/coverage.sh` and puts the coverage figure in the job summary.
+
 ### Releases
 
 Releases are signed with Developer ID Application and Developer ID Installer certificates and notarized. With both certificates in your keychain and notarization credentials saved via `xcrun notarytool store-credentials <profile>`:
