@@ -8,12 +8,14 @@
     <meta name="description" content="Free Mac menu bar app that shows whether you're on Ethernet or Wi-Fi. macOS doesn't show which connection is active, so if Ethernet drops, nothing tells you.">
     <link rel="canonical" href="https://kombuchelada.github.io/netbar/">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#e7eaee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131619" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" href="images/icon.svg">
     <link rel="icon" type="image/png" href="images/icon.png">
     <link rel="apple-touch-icon" href="images/icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" href="kit/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="kit/kombuchelada.css">
+    <link rel="stylesheet" href="site.css">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Netbar">
@@ -126,64 +128,73 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <!-- Shared header: copy as-is into other pages (e.g. site/posts/<slug>/index.html),
-         prefixing the relative paths (./, images/, #section links) with ../../ there.
-         Those pages link the same stylesheet as ../../style.css. -->
-    <header class="site-header">
-      <div class="wrap header-row">
-        <a class="brand" href="./">
-          <img src="images/icon.svg" width="44" height="44" alt="">
-          <span>Netbar</span>
-        </a>
-        <nav aria-label="Sections">
-          <ul>
-            <li><a href="#icons">Icons</a></li>
-            <li><a href="#install">Install</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="https://github.com/Kombuchelada/netbar">GitHub</a></li>
-          </ul>
-        </nav>
+    <a class="k-skip" href="#main">Skip to content</a>
+    <!-- Shared header: the Kombuchelada family strip (identical on every Kombuchelada site) and
+         Netbar's project bar. Copy as-is into other pages (e.g. site/posts/<slug>/index.html),
+         prefixing the relative paths (./, images/, #section links) with ../../ there. Those
+         pages link ../../kit/kombuchelada.css and ../../site.css. -->
+    <header class="k-family">
+      <div class="k-wrap">
+        <a class="k-mark" href="https://kombuchelada.github.io/">Kombuchelada</a>
+        <nav aria-label="Kombuchelada"><a class="k-hide-m" href="https://kombuchelada.github.io/#projects">All projects</a><a href="https://kombuchelada.github.io/#help">Get help</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a></nav>
+      </div>
+    </header>
+    <header class="k-pbar">
+      <div class="k-wrap">
+        <a class="k-pname" href="./"><img src="images/icon-tile.svg" width="30" height="30" alt="">Netbar</a>
+        <nav aria-label="Netbar"><a href="#icons">Icons</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/Kombuchelada/netbar">GitHub</a></nav>
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div class="hero-text">
-            <h1>See whether your Mac is using Ethernet or Wi-Fi, right in the menu bar</h1>
-            <p class="lead">
-              When your Mac is connected to both Ethernet and Wi-Fi, macOS doesn't show which one
-              it's using. If the Ethernet goes down, it quietly falls back to Wi-Fi and nothing in
-              the menu bar changes. Netbar is a free, open-source menu bar app that shows an Ethernet
-              icon when your traffic goes over Ethernet and the Wi-Fi icon when it goes over Wi-Fi,
-              so you can see the switch the moment it happens.
-            </p>
-            <p class="actions">
-              <a class="button primary" href="https://github.com/Kombuchelada/netbar/releases/latest">Download for Mac</a>
-              <a class="button" href="https://github.com/Kombuchelada/netbar">View on GitHub</a>
-            </p>
-            <p class="meta">Free and open source (MIT) · macOS 14 or later · Apple silicon and Intel · Signed and notarized</p>
+    <main id="main" class="k-wrap">
+      <section class="k-hero">
+        <div>
+          <h1>See whether your Mac is using Ethernet or Wi-Fi, right in the menu bar</h1>
+          <p class="k-lede">
+            When your Mac is connected to both Ethernet and Wi-Fi, macOS doesn't show which one
+            it's using. If the Ethernet goes down, it quietly falls back to Wi-Fi and nothing in
+            the menu bar changes. Netbar is a free, open-source menu bar app that shows an Ethernet
+            icon when your traffic goes over Ethernet and the Wi-Fi icon when it goes over Wi-Fi,
+            so you can see the switch the moment it happens.
+          </p>
+          <div class="k-actions">
+            <a class="k-btn k-primary" href="https://github.com/Kombuchelada/netbar/releases/latest">Download for Mac</a>
+            <a class="k-btn" href="https://github.com/Kombuchelada/netbar">View on GitHub</a>
           </div>
-          <figure class="hero-figure">
-            <div role="img" aria-label="Netbar's icon in the menu bar showing a cable connector, with its menu open below it: Ethernet (en7), Open at Login, and Quit Netbar">
-              <div class="menubar">
-                <img class="symbol" src="images/menubar/ethernet.png" width="36" height="33" alt="">
-                <span class="clock">9:41</span>
-              </div>
-              <ul class="menu">
-                <li class="disabled">Ethernet (en7)</li>
-                <li class="separator"></li>
-                <li class="checked">Open at Login</li>
-                <li>Quit Netbar <kbd>⌘Q</kbd></li>
-              </ul>
-            </div>
-            <figcaption>On Ethernet: the icon, and the menu that names the interface</figcaption>
-          </figure>
+          <div class="k-cmd"><code>brew install --cask kombuchelada/tap/netbar</code></div>
+          <p class="k-fine">Free and open source (MIT) · macOS 14 or later · Apple silicon and Intel · Signed and notarized</p>
         </div>
+        <aside class="k-plate" aria-label="Netbar at a glance">
+          <i class="k-rivet tl"></i><i class="k-rivet tr"></i><i class="k-rivet bl"></i><i class="k-rivet br"></i>
+          <div class="k-plate-head"><img src="images/icon-tile.svg" width="52" height="52" alt=""><div><div class="k-n">Netbar</div><div class="k-by">Made by Kombuchelada</div></div></div>
+          <dl class="k-specs">
+            <div><dt>Runs on</dt><dd>macOS 14 Sonoma or later</dd></div>
+            <div><dt>Chips</dt><dd>Apple silicon and Intel</dd></div>
+            <div><dt>Install</dt><dd>Installer, zip or Homebrew</dd></div>
+            <div><dt>Signed</dt><dd>Developer ID, notarized</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </aside>
       </section>
 
-      <section class="wrap prose" aria-labelledby="problem">
+      <figure class="k-visual nb-demo">
+        <div role="img" aria-label="Netbar's icon in the menu bar showing a cable connector, with its menu open below it: Ethernet (en7), Open at Login, and Quit Netbar">
+          <div class="nb-menubar">
+            <span class="nb-ghost"></span><span class="nb-ghost"></span>
+            <span class="nb-on"><img class="k-invert-dark" src="images/menubar/ethernet.png" width="36" height="33" alt=""></span>
+            <span class="nb-clock">9:41</span>
+          </div>
+          <ul class="nb-menu">
+            <li class="nb-disabled">Ethernet (en7)</li>
+            <li class="nb-separator"></li>
+            <li class="nb-checked">Open at Login</li>
+            <li>Quit Netbar <kbd>⌘Q</kbd></li>
+          </ul>
+        </div>
+        <figcaption>On Ethernet: the icon, and the menu that names the interface</figcaption>
+      </figure>
+
+      <section class="k-sec" aria-labelledby="problem">
         <h2 id="problem">macOS doesn't show which connection is active</h2>
         <p>
           A MacBook keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon in the menu
@@ -206,41 +217,41 @@
         </p>
       </section>
 
-      <section class="wrap prose" aria-labelledby="icons">
+      <section class="k-sec" aria-labelledby="icons">
         <h2 id="icons">Four icons, one for each kind of connection</h2>
         <p>
           Each state has its own symbol shape, so you can tell them apart in the menu bar without
           relying on color. These are the SF Symbols Netbar draws.
         </p>
-        <ul class="states">
+        <ul class="k-cells" style="--cols: 4; --cols-m: 2">
           <li>
-            <div class="menubar"><img class="symbol" src="images/menubar/ethernet.png" width="36" height="33" alt="Cable connector symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <img class="k-glyph" src="images/menubar/ethernet.png" width="36" height="33" alt="Cable connector symbol">
             <h3>Ethernet</h3>
             <p>Your traffic goes over a wired Ethernet connection.</p>
           </li>
           <li>
-            <div class="menubar"><img class="symbol" src="images/menubar/wifi.png" width="36" height="33" alt="Wi-Fi symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <img class="k-glyph" src="images/menubar/wifi.png" width="36" height="33" alt="Wi-Fi symbol">
             <h3>Wi-Fi</h3>
             <p>Your traffic goes over Wi-Fi.</p>
           </li>
           <li>
-            <div class="menubar"><img class="symbol" src="images/menubar/other.png" width="36" height="33" alt="Globe symbol"><span class="clock" aria-hidden="true">9:41</span></div>
+            <img class="k-glyph" src="images/menubar/other.png" width="36" height="33" alt="Globe symbol">
             <h3>Other connection</h3>
             <p>Something that is neither Ethernet nor Wi-Fi.</p>
           </li>
           <li>
-            <div class="menubar"><img class="symbol" src="images/menubar/offline.png" width="36" height="33" alt="Wi-Fi symbol with a slash through it"><span class="clock" aria-hidden="true">9:41</span></div>
+            <img class="k-glyph" src="images/menubar/offline.png" width="36" height="33" alt="Wi-Fi symbol with a slash through it">
             <h3>No connection</h3>
             <p>Your Mac has no usable network connection.</p>
           </li>
         </ul>
-        <p>
+        <p class="nb-after-cells">
           Click the icon to see the interface's name, for example <code>Ethernet (en7)</code>, to
           turn on <strong>Open at Login</strong>, or to quit.
         </p>
       </section>
 
-      <section class="wrap prose" aria-labelledby="how">
+      <section class="k-sec" aria-labelledby="how">
         <h2 id="how">How it works</h2>
         <p>
           Netbar uses <code>NWPathMonitor</code> from Apple's Network framework, which reports the
@@ -250,26 +261,31 @@
         </p>
       </section>
 
-      <section class="wrap prose" aria-labelledby="install">
+      <section class="k-sec" aria-labelledby="install">
         <h2 id="install">Install</h2>
         <p>Netbar needs macOS 14 Sonoma or later.</p>
-
-        <h3>Homebrew</h3>
-        <pre><code>brew install --cask kombuchelada/tap/netbar</code></pre>
-
-        <h3>Installer package</h3>
-        <p>
-          Download <code>Netbar-&lt;version&gt;.pkg</code> from the
-          <a href="https://github.com/Kombuchelada/netbar/releases/latest">latest release</a> and open
-          it. The installer puts Netbar in Applications and starts it.
-        </p>
-
-        <h3>Zip</h3>
-        <p>
-          Prefer not to use an installer? Download <code>Netbar-&lt;version&gt;.zip</code> instead,
-          unzip it, and move <strong>Netbar.app</strong> to Applications.
-        </p>
-        <p>
+        <ul class="k-cells nb-install" style="--cols: 3; --cols-m: 1">
+          <li>
+            <h3>Homebrew</h3>
+            <pre><code>brew install --cask kombuchelada/tap/netbar</code></pre>
+          </li>
+          <li>
+            <h3>Installer package</h3>
+            <p>
+              Download <code>Netbar-&lt;version&gt;.pkg</code> from the
+              <a href="https://github.com/Kombuchelada/netbar/releases/latest">latest release</a> and open
+              it. The installer puts Netbar in Applications and starts it.
+            </p>
+          </li>
+          <li>
+            <h3>Zip</h3>
+            <p>
+              Prefer not to use an installer? Download <code>Netbar-&lt;version&gt;.zip</code> instead,
+              unzip it, and move <strong>Netbar.app</strong> to Applications.
+            </p>
+          </li>
+        </ul>
+        <p class="nb-after-cells">
           Releases, including the installer, are signed with a Developer ID and notarized by Apple,
           so they open like any other download. To build from source, see the
           <a href="https://github.com/Kombuchelada/netbar#build-from-source">README</a>.
@@ -284,34 +300,45 @@
         </p>
       </section>
 
-      <section class="wrap prose" aria-labelledby="faq">
+      <section class="k-sec" aria-labelledby="faq">
         <h2 id="faq">FAQ</h2>
-        <div class="faq">
-          <h3>How can I tell if my Mac is using Ethernet or Wi-Fi?</h3>
-          <p>With Netbar, look at its menu bar icon: a cable connector means Ethernet and the Wi-Fi symbol means Wi-Fi. Without it, run <code>route -n get default</code> in Terminal. The <code>interface</code> line names the device your traffic uses, such as <code>en0</code>, and <code>networksetup -listnetworkserviceorder</code> shows which service that device belongs to.</p>
-
-          <h3>How do I know if my Mac switched to Wi-Fi when Ethernet went down?</h3>
-          <p>macOS doesn't tell you. When Ethernet stops working and Wi-Fi is connected, your Mac moves your traffic to Wi-Fi on its own, and the Wi-Fi icon looks the same as before. Netbar's menu bar icon changes from the cable connector to the Wi-Fi symbol as soon as that happens, and back again when Ethernet returns.</p>
-          <h3>Does macOS show which network connection is active?</h3>
-          <p>Not in the menu bar. The Wi-Fi icon only shows that Wi-Fi is connected, and System Settings can list Ethernet and Wi-Fi as connected at the same time. The one carrying your traffic is the connected service highest in the service order. Netbar shows that one in the menu bar.</p>
-          <h3>Why does the Wi-Fi icon still show when Ethernet is plugged in?</h3>
-          <p>macOS keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays on. It tells you Wi-Fi is connected, not that your traffic goes over it. Your Mac tries the connected service highest in its network service order first.</p>
-
-          <h3>Why is my MacBook using Wi-Fi instead of Ethernet?</h3>
-          <p>Either Wi-Fi is above Ethernet in the service order, or the Ethernet connection isn't working. To change the order, open System Settings, click <strong>Network</strong>, click the Action pop-up menu, choose <strong>Set Service Order</strong>, drag your Ethernet service above Wi-Fi, and click <strong>OK</strong>.</p>
-
-          <h3>What does the globe icon mean?</h3>
-          <p>Your Mac is using a connection that is neither Ethernet nor Wi-Fi. Click the icon to see the interface's name.</p>
-
-          <h3>Does Netbar need permissions or collect data?</h3>
-          <p>No. It asks macOS for the current network path and updates when that path changes. It doesn't poll, needs no permissions, and makes no network connections of its own.</p>
-
-          <h3>Which Macs does it run on?</h3>
-          <p>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel.</p>
+        <div class="k-faq">
+          <details open>
+            <summary>How can I tell if my Mac is using Ethernet or Wi-Fi?</summary>
+            <p>With Netbar, look at its menu bar icon: a cable connector means Ethernet and the Wi-Fi symbol means Wi-Fi. Without it, run <code>route -n get default</code> in Terminal. The <code>interface</code> line names the device your traffic uses, such as <code>en0</code>, and <code>networksetup -listnetworkserviceorder</code> shows which service that device belongs to.</p>
+          </details>
+          <details>
+            <summary>How do I know if my Mac switched to Wi-Fi when Ethernet went down?</summary>
+            <p>macOS doesn't tell you. When Ethernet stops working and Wi-Fi is connected, your Mac moves your traffic to Wi-Fi on its own, and the Wi-Fi icon looks the same as before. Netbar's menu bar icon changes from the cable connector to the Wi-Fi symbol as soon as that happens, and back again when Ethernet returns.</p>
+          </details>
+          <details>
+            <summary>Does macOS show which network connection is active?</summary>
+            <p>Not in the menu bar. The Wi-Fi icon only shows that Wi-Fi is connected, and System Settings can list Ethernet and Wi-Fi as connected at the same time. The one carrying your traffic is the connected service highest in the service order. Netbar shows that one in the menu bar.</p>
+          </details>
+          <details>
+            <summary>Why does the Wi-Fi icon still show when Ethernet is plugged in?</summary>
+            <p>macOS keeps Wi-Fi connected when you plug in Ethernet, so the Wi-Fi icon stays on. It tells you Wi-Fi is connected, not that your traffic goes over it. Your Mac tries the connected service highest in its network service order first.</p>
+          </details>
+          <details>
+            <summary>Why is my MacBook using Wi-Fi instead of Ethernet?</summary>
+            <p>Either Wi-Fi is above Ethernet in the service order, or the Ethernet connection isn't working. To change the order, open System Settings, click <strong>Network</strong>, click the Action pop-up menu, choose <strong>Set Service Order</strong>, drag your Ethernet service above Wi-Fi, and click <strong>OK</strong>.</p>
+          </details>
+          <details>
+            <summary>What does the globe icon mean?</summary>
+            <p>Your Mac is using a connection that is neither Ethernet nor Wi-Fi. Click the icon to see the interface's name.</p>
+          </details>
+          <details>
+            <summary>Does Netbar need permissions or collect data?</summary>
+            <p>No. It asks macOS for the current network path and updates when that path changes. It doesn't poll, needs no permissions, and makes no network connections of its own.</p>
+          </details>
+          <details>
+            <summary>Which Macs does it run on?</summary>
+            <p>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel.</p>
+          </details>
         </div>
       </section>
 
-      <section class="wrap prose" aria-labelledby="links">
+      <section class="k-sec" aria-labelledby="links">
         <h2 id="links">Links</h2>
         <ul>
           <li><a href="https://github.com/Kombuchelada/netbar">Source code on GitHub</a></li>
@@ -322,24 +349,16 @@
       </section>
     </main>
 
-    <!-- Shared footer: copy as-is into other pages. -->
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>
-          Netbar is an independent project, not affiliated with Apple. Mac, MacBook and macOS are
-          trademarks of Apple Inc.
-        </p>
-        <p>
-          Released under the
-          <a href="https://github.com/Kombuchelada/netbar/blob/main/LICENSE">MIT License</a>.
-        </p>
-        <p>
-          <a href="https://ko-fi.com/captain_dan">Support this project on Ko-fi</a> ·
-          <a href="https://kombuchelada.github.io">Help and my other projects</a>
-        </p>
-        <p>
-          Visits are counted anonymously with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, without cookies.
-        </p>
+    <!-- Shared footer: identical on every Kombuchelada site apart from the project's name and
+         repo. Copy as-is into other pages. -->
+    <footer class="k-foot">
+      <div class="k-wrap">
+        <div><strong>Kombuchelada</strong><br>Netbar is one of a dozen small, free tools.</div>
+        <div class="k-links"><a href="https://github.com/Kombuchelada/kombuchelada.github.io/discussions">Ask a question</a><a href="https://github.com/Kombuchelada/netbar/issues/new/choose">Report a bug</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a><a href="https://kombuchelada.github.io/">All projects</a></div>
+        <div class="k-notes">
+          <p>Free and open source, released under the <a href="https://github.com/Kombuchelada/netbar/blob/main/LICENSE">MIT License</a>. Netbar is an independent project, not affiliated with Apple. Mac, MacBook and macOS are trademarks of Apple Inc.</p>
+          <p>Visits are counted anonymously with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, without cookies.</p>
+        </div>
       </div>
     </footer>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db69011cd27e475a91346038a0aadecf"}'></script><!-- End Cloudflare Web Analytics -->
